@@ -46,6 +46,10 @@ RUN --mount=type=cache,target=/var/lib/apt/lists \
     && apt-get upgrade --yes \
     && apt-get install --assume-yes --no-install-recommends \
         apache2 libapache2-mod-fcgid libpq5 libfcgi0ldbl libxml2-16 libfl2 glibc-tools adduser \
+    # The Ubuntu 26.04 image ships Canonical's Pebble as an untracked Go binary (not
+    # patchable by apt, https://bugs.launchpad.net/cloud-images/+bug/2153133), we don't use it
+    && rm -rf /usr/bin/pebble /var/lib/pebble \
+    && test ! -e /usr/bin/pebble \
     && a2enmod fcgid headers \
     && a2dismod -f auth_basic authn_file authn_core authz_host authz_user autoindex dir status \
     && rm /etc/apache2/mods-enabled/alias.conf \
