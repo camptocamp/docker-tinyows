@@ -78,6 +78,8 @@ jobs:
     permissions:
       contents: read
       packages: write
+      # For the Docker image SBOM attestations, see https://github.com/camptocamp/tag-publish
+      id-token: write
 
     steps:
       - run: '[[ "${{ needs.main.outputs.success }}" == "true" ]]'
